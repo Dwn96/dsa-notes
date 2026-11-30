@@ -1,6 +1,10 @@
 set() uses a simple hashMap
 get() uses binary search to find values such that prevTimestamp <= timestamp
 
+The mental model to remember:
+We're not searching for a particular timestamp. We're searching for the last timestamp that doesn't exceed our target.
+That's why we save a candidate and keep moving right.
+
 ```js
 class TimeMap {
     constructor() {
