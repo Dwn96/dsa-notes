@@ -27,3 +27,9 @@ const binarySearch = (arr, target) => {
 }
 
 ```
+
+
+| Loop condition  | Typical use                              |
+| --------------- | ---------------------------------------- |
+| `left <= right` | Exact target search                      |
+| `left < right`  | Boundary search with converging pointers |
