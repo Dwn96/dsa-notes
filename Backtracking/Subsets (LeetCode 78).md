@@ -17,26 +17,25 @@ For \(n\) elements, there are \(2^n\) possible subsets.
 
 ```js
 var subsets = function(nums) {
-    const res = []
-    const subset = []
 
-    function backtrack(i) {
-        if (i === nums.length) {
-            res.push([...subset])
-            return
-        }
+	const curr = []	
+	const res = []
+	  
+	
+	function dfs(start) {	
+		res.push([...curr])		
+		  
+		
+		for(let i = start; i < nums.length; i++) {		
+			curr.push(nums[i])			
+			dfs(i+1)			
+			curr.pop()	
+		}	
+	}
+	
+	dfs(0)	
+	return res
 
-        // Include current element
-        subset.push(nums[i])
-        backtrack(i + 1)
-
-        // Exclude current element
-        subset.pop()
-        backtrack(i + 1)
-    }
-
-    backtrack(0)
-    return res
 };
 ```
 

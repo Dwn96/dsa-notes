@@ -1,155 +1,139 @@
-The distinction comes down to **whether your problem involves choosing from a progressively shrinking set of candidates or choosing from all available elements in any order.**
+### Backtracking Index Guide: `start`, `i + 1`, `i` and `used`
 
-This is one of the most important patterns to recognize in backtracking.
+Backtracking builds candidates step by step, explores a branch and undoes the last choice (`pop()` and reset state) to try the next option. Most classic array backtracking problems differ in how they control **which indices are available next**.
 
-There are two common approaches:
+### 1. Core Mental Model
 
-1. `dfs(start)` with a loop.
+- **`start` boundary (the wall):** A lower-bound index passed into `dfs(nextStart)`. Indices strictly less than `nextStart` are off-limits for that branch. This prevents duplicate combinations that only differ in order (such as `[1, 2]` and `[2, 1]`).
     
-2. `dfs()` with a loop or individual recursive choices.
+- **`used` array (the sticky note):** A boolean array of length `nums.length` tracking elements already placed in the current path (`curr`). Used when **order matters** and you still need access to earlier indices on deeper levels.
+    
+- **Next index argument (`i + 1` vs `i` vs none):** Controls whether the next step moves past `i`, stays at `i` for reuse, or scans from `0` again.
     
 
-Let's break down when to use each.
+### 2. Decision Matrix
 
-## **1. Use** `dfs(start)` **when order doesn't matter**
+|**Problem Type**|**Order Matters?**|**Reuse Same Element?**|**Loop Start**|**Next Recursion Call**|**State Tracker**|
+|---|---|---|---|---|---|
+|**Permutations**|Yes|No (each element once per path)|`0`|`dfs()`|`used[i]`|
+|**Subsets / Combinations**|No|No (each element once per path)|`start`|`dfs(i + 1)`|`start` wall|
+|**Combination Sum (unbounded)**|No|Yes (same element multiple times)|`start`|`dfs(i)`|`start` wall + remaining sum|
 
-This is common in **subsets and combinations**.
+### 3. Pattern Breakdown and JavaScript Implementations
 
-Think about it: if you've already picked an element, you don't want to go backwards and pick an earlier element again.
+#### A. Permutations (No `start`, uses `used`)
 
-For example, with:
+Order is distinct (`[1, 2]` is not `[2, 1]`). On every recursive call, scan from index `0` to `nums.length - 1` and skip indices already marked `used[i] = true`.
 
-```
-nums = [1, 2, 3]
-```
-
-If you've picked `1`, your next choices should be `2` or `3`.
-
-If you've picked `2`, your next choices should only be `3`.
-
-That's why we use:
+JavaScript
 
 ```
-function dfs(start) {
-    for(let i = start; i < nums.length; i++) {
-        curr.push(nums[i])
-        dfs(i + 1)
-        curr.pop()
+/**
+ * @param {number[]} nums
+ * @return {number[][]}
+ */
+function permute(nums) {
+    const res = [];
+    const curr = [];
+    const used = new Array(nums.length).fill(false);
+
+    function dfs() {
+        if (curr.length === nums.length) {
+            res.push([...curr]);
+            return;
+        }
+
+        for (let i = 0; i < nums.length; i++) {
+            if (used[i]) continue;
+
+            used[i] = true;
+            curr.push(nums[i]);
+
+            dfs();
+
+            curr.pop();
+            used[i] = false;
+        }
     }
+
+    dfs();
+    return res;
 }
 ```
 
-The `start` index controls which candidates are still available.
+- **Time complexity:** $O(n \cdot n!)$ because there are $n!$ permutations and copying `curr` takes up to $O(n)$.
+    
+- **Space complexity:** $O(n)$ for recursion depth, `curr` and `used` (excluding output).
+    
 
-**Typical problems:**
+#### B. Subsets and Combinations (Uses `start` and `i + 1`)
 
-|Problem|Recursive call|
-|---|---|
-|Subsets|`dfs(i + 1)`|
-|Subsets II|`dfs(i + 1)`|
-|Combination Sum|`dfs(i)`|
-|Combination Sum II|`dfs(i + 1)`|
+Order does not matter and each element at index `i` can appear at most once in a path. Start the loop at `start` and pass `i + 1` so future calls only consider elements after `i`.
 
-Notice that Combination Sum uses `dfs(i)` because you can reuse the same candidate. The others move forward because each element can only be used once.
-
-## **2. Don't use** `start` **when order matters**
-
-This is common in **permutations**.
-
-Consider:
+JavaScript
 
 ```
-nums = [1, 2, 3]
-```
+/**
+ * @param {number[]} nums
+ * @return {number[][]}
+ */
+function subsets(nums) {
+    const res = [];
+    const curr = [];
 
-Unlike subsets, `[1, 2]` and `[2, 1]` are different permutations.
+    function dfs(start) {
+        res.push([...curr]);
 
-If we used `dfs(i + 1)`, we'd prevent ourselves from going backwards and choosing previously skipped elements.
-
-Instead, we need to consider every element at every recursion level, provided it hasn't already been used.
-
-```
-function dfs() {
-    if(curr.length === nums.length) {
-        res.push([...curr])
-        return
+        for (let i = start; i < nums.length; i++) {
+            curr.push(nums[i]);
+            dfs(i + 1);
+            curr.pop();
+        }
     }
 
-    for(let i = 0; i < nums.length; i++) {
-        if(used[i]) continue
-
-        used[i] = true
-        curr.push(nums[i])
-
-        dfs()
-
-        curr.pop()
-        used[i] = false
-    }
+    dfs(0);
+    return res;
 }
 ```
 
-Notice:
-
-- We don't pass a `start` index.
+- **Time complexity:** $O(n \cdot 2^n)$ for $2^n$ subsets and up to $O(n)$ copy work per subset.
     
-- Every recursion level loops through the entire array.
-    
-- `used` prevents selecting an element twice in the same permutation.
-    
-- We restore `used[i]` during backtracking.
+- **Space complexity:** $O(n)$ recursion stack and `curr` buffer (excluding output).
     
 
-**Typical problems:**
+#### C. Combination Sum with Reuse (Uses `start` and `i`)
 
-|Problem|Approach|
-|---|---|
-|Permutations|`dfs()` + `used`|
-|Permutations II|`dfs()` + `used` + duplicate skipping|
+Order does not matter, so `start` still blocks earlier indices to prevent duplicates. Because the same candidate can be picked repeatedly until the remaining target reaches `0` or drops below `0`, pass `i` into the next call.
 
-## **3. What about problems like Word Search?**
-
-Some backtracking problems don't fit neatly into either category.
-
-For example, Word Search:
+JavaScript
 
 ```
-dfs(row, col, index)
+/**
+ * @param {number[]} candidates
+ * @param {number} target
+ * @return {number[][]}
+ */
+function combinationSum(candidates, target) {
+    const res = [];
+    const curr = [];
+
+    function dfs(start, remaining) {
+        if (remaining === 0) {
+            res.push([...curr]);
+            return;
+        }
+        if (remaining < 0) return;
+
+        for (let i = start; i < candidates.length; i++) {
+            curr.push(candidates[i]);
+            dfs(i, remaining - candidates[i]);
+            curr.pop();
+        }
+    }
+
+    dfs(0, target);
+    return res;
+}
 ```
 
-Here, we're exploring neighboring cells rather than choosing from a linear array.
-
-We track visited cells to prevent revisiting a cell within the current path.
-
-Other examples include:
-
-- N-Queens: track occupied columns and diagonals.
-    
-- Word Search II: explore neighboring cells while traversing a Trie.
-    
-
-The arguments to `dfs` depend on what information is necessary to describe the current state.
-
-## **4. A mental framework**
-
-When approaching a backtracking problem, ask yourself:
-
-**Question 1: Does order matter?**
-
-- No: Usually use `dfs(start)` to avoid generating different orderings of the same combination.
-    
-- Yes: Usually consider all candidates at each level and track what's already used.
-    
-
-**Question 2: Can I reuse an element?**
-
-- Yes: Recurse with `dfs(i)`.
-    
-- No: Recurse with `dfs(i + 1)` when using the start-index approach.
-    
-
-**Question 3: Are there duplicate values?**
-
-- Yes: Sort and skip duplicate choices at the same recursion level.
-    
-- No: No duplicate-skipping logic needed.
+- **Why `i` instead of `i + 1`:** Passing `i` lets the next call pick `candidates[i]` again while keeping indices less than `i` blocked. Once the outer loop advances to `i + 1`, `candidates[i]` is no longer used in later branches.
