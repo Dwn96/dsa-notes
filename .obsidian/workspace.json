@@ -4,24 +4,39 @@
     "type": "split",
     "children": [
       {
-        "id": "39baab282545dba7",
+        "id": "d3e36536b3cb8c62",
         "type": "tabs",
         "children": [
           {
-            "id": "6b2bc7311c4d5180",
+            "id": "9c4dfa221643bab7",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Binary Search/Median of two sorted arrays.md",
+                "file": "Tries(Prefix trees)/Word Search 2 (LeetCode 212).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Median of two sorted arrays"
+              "title": "Word Search 2 (LeetCode 212)"
+            }
+          },
+          {
+            "id": "94768289ace6ac73",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Heap/Kth Largest Element in an Array.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Kth Largest Element in an Array"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -199,36 +214,37 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "6b2bc7311c4d5180",
+  "active": "94768289ace6ac73",
   "lastOpenFiles": [
-    "Binary Search/Find Minimum in Rotated Sorted Array.md",
-    "Backtracking/Backtracking - Choosing the DFS State and Recursion Strategy.md",
-    "Backtracking/Permutations.md",
-    "Backtracking/Subsets II.md",
-    "Backtracking/Subsets (LeetCode 78).md",
-    "Backtracking/Generate parentheses.md",
-    "Backtracking/Combination sum II.md",
+    "Heap/Task scheduler.md",
+    "Heap/Kth Largest Element in an Array.md",
+    "Heap/K Closest Points to Origin.md",
+    "Sliding window/Longest substring without repeating characters.md",
+    "Sliding window/424. Longest Repeating Character Replacement.md",
+    "Heap/Kth Largest Element in a Stream.md",
+    "Heap/Last Stone Weight.md",
+    "Heap/Priority Queues.md",
+    "Heap/Notes.md",
     "Backtracking/Combination Sum.md",
-    "Backtracking/Word Search (LeetCode 79).md",
-    "Arrays & Hashing/Valid Sudoku.md",
-    "Linked List/LRU Cache.md",
-    "Stacks/Minstack.md",
-    "Stacks/Matching parentheses.md",
-    "Stacks/Largest rectangle area in a histogram.md",
-    "Stacks/Daily temperatures.md",
-    "Stacks/Car fleet.md",
-    "Trees/Invert binary tree.md",
-    "Trees/Max depth of  a binary tree.md",
+    "Backtracking/Backtracking - Choosing the DFS State and Recursion Strategy.md",
+    "Linked List/Copy List with Random Pointer (O(1) Space).md",
+    "Trees/Kth Smallest Element in a BST.md",
+    "Backtracking/Subsets II.md",
+    "Backtracking/Permutations.md",
+    "Backtracking/Palindrome Partitioning.md",
+    "Backtracking/Subsets (LeetCode 78).md",
+    "Backtracking/N-Queens.md",
     "Tries(Prefix trees)/Word Search 2 (LeetCode 212).md",
-    "Trees/Count Good Nodes in Binary Tree.md",
-    "Trees/Binary Tree Level Order Traversal (BFS).md",
+    "Heap",
+    "Backtracking/Word Search (LeetCode 79).md",
+    "Backtracking/Letter Combinations of a Phone Number.md",
+    "Linked List/Reverse nodes in K Group.md",
+    "Sliding window/Permutation in String.md",
+    "Trees/Valid Binary Search Tree.md",
+    "Linked List/Find duplicate.md",
+    "Backtracking/Generate parentheses.md",
     "Pasted image 20261125095237.png",
     "Backtracking",
-    "Tries(Prefix trees)/Design Add and Search Words Data Structure (LeetCode 211).md",
-    "Tries(Prefix trees)/Implement Trie Prefix Tree.md",
-    "Trees/Binary Tree Maximum Path Sum.md",
-    "Trees/Balanced binary tree.md",
-    "Sliding window/Sliding window maximum.md",
     "Tries(Prefix trees)",
     "Trees",
     "Linked List",
@@ -236,7 +252,6 @@
     "Sliding window",
     "Binary Search",
     "Sorting",
-    "2 pointer",
-    "Untitled.base"
+    "2 pointer"
   ]
 }

@@ -103,3 +103,51 @@ Original: A → B → C → null
 
 Copy:     A' → B' → C' → null
 ```
+
+Complete solution
+```js
+var copyRandomList = function(head) {
+    if(!head) return null
+
+    // Pass 1: Interleave copied nodes
+    let curr = head
+
+    while(curr) {
+        const copy = new Node(curr.val)
+
+        copy.next = curr.next
+        curr.next = copy
+
+        curr = copy.next
+    }
+
+    // Pass 2: Assign random pointers
+    curr = head
+
+    while(curr) {
+        if(curr.random) {
+            curr.next.random = curr.random.next
+        }
+
+        curr = curr.next.next
+    }
+
+    // Pass 3: Separate original and copied lists
+    curr = head
+    const copyHead = head.next
+
+    while(curr) {
+        const copy = curr.next
+
+        curr.next = copy.next
+
+        if(copy.next) {
+            copy.next = copy.next.next
+        }
+
+        curr = curr.next
+    }
+
+    return copyHead
+};
+```
