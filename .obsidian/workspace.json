@@ -27,12 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Heap/Kth Largest Element in an Array.md",
+                "file": "Graphs/Surrounded Regions.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Kth Largest Element in an Array"
+              "title": "Surrounded Regions"
             }
           }
         ],
@@ -70,7 +73,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "word sea",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -216,33 +219,34 @@
   },
   "active": "94768289ace6ac73",
   "lastOpenFiles": [
-    "Heap/Task scheduler.md",
-    "Heap/Kth Largest Element in an Array.md",
-    "Heap/K Closest Points to Origin.md",
-    "Sliding window/Longest substring without repeating characters.md",
-    "Sliding window/424. Longest Repeating Character Replacement.md",
-    "Heap/Kth Largest Element in a Stream.md",
-    "Heap/Last Stone Weight.md",
-    "Heap/Priority Queues.md",
-    "Heap/Notes.md",
-    "Backtracking/Combination Sum.md",
-    "Backtracking/Backtracking - Choosing the DFS State and Recursion Strategy.md",
-    "Linked List/Copy List with Random Pointer (O(1) Space).md",
-    "Trees/Kth Smallest Element in a BST.md",
-    "Backtracking/Subsets II.md",
-    "Backtracking/Permutations.md",
-    "Backtracking/Palindrome Partitioning.md",
-    "Backtracking/Subsets (LeetCode 78).md",
-    "Backtracking/N-Queens.md",
-    "Tries(Prefix trees)/Word Search 2 (LeetCode 212).md",
-    "Heap",
-    "Backtracking/Word Search (LeetCode 79).md",
-    "Backtracking/Letter Combinations of a Phone Number.md",
-    "Linked List/Reverse nodes in K Group.md",
-    "Sliding window/Permutation in String.md",
     "Trees/Valid Binary Search Tree.md",
-    "Linked List/Find duplicate.md",
-    "Backtracking/Generate parentheses.md",
+    "Graphs/Surrounded Regions.md",
+    "Binary Search/Time Based Key-Value Store.md",
+    "Graphs/Rotting fruit.md",
+    "Graphs/Pacific Atlantic Water Flow.md",
+    "Linked List/Reorder list.md",
+    "Retro/2026-09-30.md",
+    "Retro/07-10-2026 @  10.08 AM.md",
+    "Retro/06-10-2026 @  10.08 AM.md",
+    "Binary Search/Binary search 2D array (matrix).md",
+    "Trees/Binary Tree Level Order Traversal (BFS).md",
+    "Backtracking/Word Search (LeetCode 79).md",
+    "Graphs/Islands and Treasure.md",
+    "Graphs/Number of Islands.md",
+    "Graphs/Max Area of Island.md",
+    "Graphs/Clone Graph (LeetCode 133).md",
+    "Trees/Same binary tree.md",
+    "Trees/Subtree of another tree.md",
+    "Heap/Kth Largest Element in an Array.md",
+    "Trees/Kth Smallest Element in a BST.md",
+    "Arrays & Hashing/Valid Anagram.md",
+    "Graphs/Graphs - Introduction.md",
+    "Linked List/Merge K sorted lists.md",
+    "Linked List/Has cycle.md",
+    "Backtracking/Letter Combinations of a Phone Number.md",
+    "Backtracking/N-Queens.md",
+    "Graphs",
+    "Heap",
     "Pasted image 20261125095237.png",
     "Backtracking",
     "Tries(Prefix trees)",
@@ -251,7 +255,6 @@
     "Data Structures",
     "Sliding window",
     "Binary Search",
-    "Sorting",
-    "2 pointer"
+    "Sorting"
   ]
 }

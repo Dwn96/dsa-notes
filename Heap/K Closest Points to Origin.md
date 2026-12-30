@@ -29,7 +29,7 @@ x ** 2 + y ** 2
 
 ### **Implementation**
 
-```
+```js
 var kClosest = function(points, k) {
     const pq = new MaxPriorityQueue(
         point => point[0] ** 2 + point[1] ** 2
