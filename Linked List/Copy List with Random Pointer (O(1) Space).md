@@ -138,14 +138,12 @@ var copyRandomList = function(head) {
 
     while(curr) {
         const copy = curr.next
-
-        curr.next = copy.next
-
-        if(copy.next) {
-            copy.next = copy.next.next
-        }
-
-        curr = curr.next
+        const nextOriginal = copy.next
+        
+        curr.next = nextOriginal
+        copy.next = nextOriginal ? nextOriginal.next : null
+        
+        curr = nextOriginal        
     }
 
     return copyHead

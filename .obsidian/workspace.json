@@ -27,7 +27,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Graphs/Surrounded Regions.md",
+                "file": "Linked List/Copy List with Random Pointer (O(1) Space).md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -35,7 +35,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Surrounded Regions"
+              "title": "Copy List with Random Pointer (O(1) Space)"
             }
           }
         ],
@@ -219,10 +219,15 @@
   },
   "active": "94768289ace6ac73",
   "lastOpenFiles": [
-    "Trees/Valid Binary Search Tree.md",
-    "Graphs/Surrounded Regions.md",
-    "Binary Search/Time Based Key-Value Store.md",
+    "Graphs/Course Schedule II (LeetCode 210).md",
+    "Binary Search/Find Minimum in Rotated Sorted Array.md",
+    "Graphs/Course Schedule  - LeetCode 207.md",
+    "Graphs/Graphs - Introduction.md",
+    "Heap/Design Twitter.md",
     "Graphs/Rotting fruit.md",
+    "Graphs/Surrounded Regions.md",
+    "Trees/Valid Binary Search Tree.md",
+    "Binary Search/Time Based Key-Value Store.md",
     "Graphs/Pacific Atlantic Water Flow.md",
     "Linked List/Reorder list.md",
     "Retro/2026-09-30.md",
@@ -240,11 +245,6 @@
     "Heap/Kth Largest Element in an Array.md",
     "Trees/Kth Smallest Element in a BST.md",
     "Arrays & Hashing/Valid Anagram.md",
-    "Graphs/Graphs - Introduction.md",
-    "Linked List/Merge K sorted lists.md",
-    "Linked List/Has cycle.md",
-    "Backtracking/Letter Combinations of a Phone Number.md",
-    "Backtracking/N-Queens.md",
     "Graphs",
     "Heap",
     "Pasted image 20261125095237.png",
